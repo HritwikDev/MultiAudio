@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="MultiOutputAudio/Assets/logo.png" width="96" alt="Multi-Output Audio Router logo"/>
-</p>
-
 <h1 align="center">Multi-Output Audio Router</h1>
 
 <p align="center">
