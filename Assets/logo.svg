@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="8" y="8" width="240" height="240" rx="48" fill="url(#bg)"/>
+
+  <!-- speaker (source) -->
+  <path d="M70,112 L70,144 L50,144 L50,112 Z M70,112 L100,84 L100,172 L70,144 Z"
+        fill="#FFFFFF"/>
+
+  <!-- fan-out lines to each output device -->
+  <path d="M108,100 C140,90 160,80 190,72" stroke="#FFFFFF" stroke-width="7"
+        stroke-linecap="round" fill="none" opacity="0.95"/>
+  <path d="M108,128 L190,128" stroke="#FFFFFF" stroke-width="7"
+        stroke-linecap="round" fill="none" opacity="0.95"/>
+  <path d="M108,156 C140,166 160,176 190,184" stroke="#FFFFFF" stroke-width="7"
+        stroke-linecap="round" fill="none" opacity="0.95"/>
+
+  <!-- output device nodes -->
+  <circle cx="190" cy="72" r="15" fill="#FFFFFF"/>
+  <circle cx="190" cy="128" r="15" fill="#FFFFFF"/>
+  <circle cx="190" cy="184" r="15" fill="#FFFFFF"/>
+</svg>
