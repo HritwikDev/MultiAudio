@@ -1,0 +1,90 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================ Light palette ============================ -->
+    <Color x:Key="InkColor">#171A23</Color>
+    <Color x:Key="SubtleInkColor">#5A6072</Color>
+    <Color x:Key="MutedColor">#8B91A4</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+    <Color x:Key="SurfaceAltColor">#F5F7FC</Color>
+    <Color x:Key="BorderColor">#E3E7F1</Color>
+    <Color x:Key="BorderStrongColor">#D2D8E7</Color>
+    <Color x:Key="AccentColor">#5B5BD6</Color>
+    <Color x:Key="AccentSoftColor">#EEF0FF</Color>
+    <Color x:Key="AccentSoftPressedColor">#E2E5FF</Color>
+    <Color x:Key="CyanColor">#12B5CB</Color>
+    <Color x:Key="SuccessColor">#12A150</Color>
+    <Color x:Key="SuccessSoftColor">#E7F8EF</Color>
+    <Color x:Key="DangerColor">#D93A40</Color>
+    <Color x:Key="DangerSoftColor">#FDECEC</Color>
+    <Color x:Key="WarningColor">#A96A12</Color>
+    <Color x:Key="WarningSoftColor">#FFF6E4</Color>
+    <Color x:Key="WarningBorderColor">#F2D8A6</Color>
+    <Color x:Key="InputBackgroundColor">#FAFBFE</Color>
+    <Color x:Key="InputBorderHoverColor">#BFC6DA</Color>
+    <Color x:Key="RowBackgroundColor">#FBFCFE</Color>
+    <Color x:Key="RowBorderColor">#EDF0F7</Color>
+    <Color x:Key="RowHoverColor">#E9EDFA</Color>
+    <Color x:Key="ButtonHoverColor">#F3F5FB</Color>
+    <Color x:Key="ButtonPressedColor">#E9EDF7</Color>
+    <Color x:Key="DangerButtonBorderColor">#F4C9CB</Color>
+    <Color x:Key="DangerHoverColor">#FBE0E1</Color>
+    <Color x:Key="DangerPressedColor">#F7D2D4</Color>
+    <Color x:Key="SliderTrackColor">#E7EAF3</Color>
+    <Color x:Key="ComboItemSelectedColor">#E3E7FF</Color>
+    <Color x:Key="ScrollThumbColor">#C7CDDC</Color>
+    <Color x:Key="ScrollThumbHoverColor">#A8B0C6</Color>
+    <Color x:Key="ScrollThumbDragColor">#8D96B0</Color>
+    <Color x:Key="ToolTipBackgroundColor">#222633</Color>
+    <Color x:Key="ToolTipBorderColor">#222633</Color>
+    <Color x:Key="CheckBoxBackgroundColor">#FFFFFF</Color>
+
+    <SolidColorBrush x:Key="InkBrush" Color="{StaticResource InkColor}"/>
+    <SolidColorBrush x:Key="SubtleInkBrush" Color="{StaticResource SubtleInkColor}"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="{StaticResource MutedColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="SurfaceAltBrush" Color="{StaticResource SurfaceAltColor}"/>
+    <SolidColorBrush x:Key="BorderBrush" Color="{StaticResource BorderColor}"/>
+    <SolidColorBrush x:Key="BorderStrongBrush" Color="{StaticResource BorderStrongColor}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentColor}"/>
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="{StaticResource AccentSoftColor}"/>
+    <SolidColorBrush x:Key="AccentSoftPressedBrush" Color="{StaticResource AccentSoftPressedColor}"/>
+    <SolidColorBrush x:Key="CyanBrush" Color="{StaticResource CyanColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="SuccessSoftBrush" Color="{StaticResource SuccessSoftColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerSoftBrush" Color="{StaticResource DangerSoftColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="WarningSoftBrush" Color="{StaticResource WarningSoftColor}"/>
+    <SolidColorBrush x:Key="WarningBorderBrush" Color="{StaticResource WarningBorderColor}"/>
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="{StaticResource InputBackgroundColor}"/>
+    <SolidColorBrush x:Key="InputBorderHoverBrush" Color="{StaticResource InputBorderHoverColor}"/>
+    <SolidColorBrush x:Key="RowBackgroundBrush" Color="{StaticResource RowBackgroundColor}"/>
+    <SolidColorBrush x:Key="RowBorderBrush" Color="{StaticResource RowBorderColor}"/>
+    <SolidColorBrush x:Key="RowHoverBrush" Color="{StaticResource RowHoverColor}"/>
+    <SolidColorBrush x:Key="ButtonHoverBrush" Color="{StaticResource ButtonHoverColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedBrush" Color="{StaticResource ButtonPressedColor}"/>
+    <SolidColorBrush x:Key="DangerButtonBorderBrush" Color="{StaticResource DangerButtonBorderColor}"/>
+    <SolidColorBrush x:Key="DangerHoverBrush" Color="{StaticResource DangerHoverColor}"/>
+    <SolidColorBrush x:Key="DangerPressedBrush" Color="{StaticResource DangerPressedColor}"/>
+    <SolidColorBrush x:Key="SliderTrackBrush" Color="{StaticResource SliderTrackColor}"/>
+    <SolidColorBrush x:Key="ComboItemSelectedBrush" Color="{StaticResource ComboItemSelectedColor}"/>
+    <SolidColorBrush x:Key="ScrollThumbBrush" Color="{StaticResource ScrollThumbColor}"/>
+    <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="{StaticResource ScrollThumbHoverColor}"/>
+    <SolidColorBrush x:Key="ScrollThumbDragBrush" Color="{StaticResource ScrollThumbDragColor}"/>
+    <SolidColorBrush x:Key="ToolTipBackgroundBrush" Color="{StaticResource ToolTipBackgroundColor}"/>
+    <SolidColorBrush x:Key="ToolTipBorderBrush" Color="{StaticResource ToolTipBorderColor}"/>
+    <SolidColorBrush x:Key="CheckBoxBackgroundBrush" Color="{StaticResource CheckBoxBackgroundColor}"/>
+
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#6A5AE0" Offset="0"/>
+        <GradientStop Color="#22B8CF" Offset="1"/>
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="PageBackgroundBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#F1F3FB" Offset="0"/>
+        <GradientStop Color="#F8F4FE" Offset="0.55"/>
+        <GradientStop Color="#EEF6FA" Offset="1"/>
+    </LinearGradientBrush>
+
+</ResourceDictionary>

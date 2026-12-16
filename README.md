@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="Assets/logo.png" width="96" alt="Multi-Output Audio Router logo"/>
+</p>
+
 <h1 align="center">Multi-Output Audio Router</h1>
 
 <p align="center">
@@ -23,10 +27,12 @@ that. This app captures whatever's playing and fans it out live to as many devic
 ## Features
 
 - 🔊 Mirror system audio ("what you hear") to **any number** of output devices at once
-- 🎚️ Independent volume slider per output device
+- 🎚️ Independent volume slider and routing mode (stereo / mono / left / right) per output device
+- 🛡️ The source device is excluded from the outputs automatically, preventing audio feedback loops
 - ⚡ Low-latency WASAPI capture and render (no re-encoding, no virtual cable hacks)
 - 🧩 Each output has its own buffer, so one flaky/slow device can't stall the others
-- 🪟 Simple native WPF UI — pick a source, check the targets, hit start
+- 🌗 Light and dark themes with a live header switch (follows Windows on first launch, then remembered)
+- 🪟 Clean native WPF UI — pick a source, check the targets, hit start; smooth scrolling and animated controls
 
 ## How it works
 
@@ -51,8 +57,8 @@ See [`DESIGN.md`](DESIGN.md) for the full architecture write-up and design decis
 ## Getting started
 
 ```powershell
-git clone https://github.com/<your-username>/multi-output-audio-router.git
-cd multi-output-audio-router
+git clone https://github.com/HritwikDev/MultiAudio.git
+cd MultiAudio
 dotnet restore
 dotnet run
 ```
@@ -60,36 +66,61 @@ dotnet run
 ### Build a standalone .exe
 
 ```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
 ```
 The executable will be in `bin/Release/net8.0-windows/win-x64/publish/`.
 
 ## Usage
 
 1. Launch the app — it lists your active playback devices.
-2. Pick a **Source** (defaults to your current default output).
-3. Check the boxes next to the **target devices** you want the audio mirrored to.
-4. Click **Start Mirroring**. Adjust each device's volume live with its slider.
-5. Click **Stop** to release all devices.
+2. **Choose your audio source** (defaults to your current default output device). That device
+   is marked `SOURCE` in the output list and is skipped automatically, because mirroring a
+   device back into itself would create an audio feedback loop.
+3. **Pick your outputs** — tick every device that should play the audio, or use
+   **Select all** / **Clear**.
+4. **Start mirroring.** While running you can:
+   - drag each output's volume slider (applies live),
+   - change its routing mode (`Stereo`, `Mono`, `Left only`, `Right only`) live,
+   - output selection and the source are locked so every ticked device is guaranteed to be
+     mirrored.
+5. **Stop** to release all devices.
+
+If a source or output device disappears while mirroring, the app stops cleanly, restores the
+controls and shows the error instead of pretending to still be running. Refreshing the device
+list keeps your selections, volumes and routing modes.
+
+### Appearance
+
+- Use the **Dark** switch in the header to toggle between the light and dark themes. The first
+  launch follows your Windows app theme; after that your choice is remembered
+  (`%APPDATA%\MultiOutputAudio\theme.txt`). The title bar switches with the theme.
+- Switching themes crossfades, and controls animate on hover, press, check and selection. The
+  mouse wheel scrolls smoothly and the page fades in on launch.
 
 ## Project structure
 
 ```
-MultiOutputAudio/
+.
 ├── MultiOutputAudio.csproj   # net8.0-windows, WPF, NAudio dependency
-├── App.xaml / App.xaml.cs    # app entry point
-├── MainWindow.xaml(.cs)      # UI: source picker, target checklist, volume sliders
+├── App.xaml / App.xaml.cs    # app entry point + merged resource dictionaries
+├── Theme.xaml                # shared control styles and animations (theme-aware)
+├── Themes/                   # LightTheme.xaml / DarkTheme.xaml colour palettes
+├── ThemeManager.cs           # loads, saves and swaps the active palette
+├── MainWindow.xaml(.cs)      # UI: source picker, output list, volume sliders, routing
 ├── AudioEngine.cs            # core: WASAPI loopback capture -> fan-out -> N WASAPI renders
 ├── DeviceItem.cs             # bindable view-model row for the device list
-└── Assets/                   # app icon + logo
-DESIGN.md                     # architecture & design decisions
+├── Assets/                   # app icon + logo
+├── DESIGN.md                 # architecture & design decisions
+└── LICENSE                   # MIT
 ```
 
 ## Known limitations
 
-- Captures system-wide loopback, not a single app's audio (per-app capture is on the roadmap)
-- No persistence of last-used device selection yet
-- Not intended for hours-long sessions requiring sample-accurate sync between outputs
+- Captures system-wide loopback, not a single app's audio.
+- Device selection/volumes are kept across **Refresh devices**, not across app restarts yet.
+- No sync-drift correction for very long (hours+) sessions.
+- Stereo routing modes (`Mono`, `Left only`, `Right only`) require a stereo source;
+  other channel layouts pass through unchanged.
 
 ## Roadmap
 
